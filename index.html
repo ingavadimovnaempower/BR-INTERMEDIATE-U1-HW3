@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Result Intermediate (2nd Ed) - Unit 1 Practice (Pages 11–15)</title>
+<style>
+  :root {
+    --primary: #1b4965;
+    --primary-light: #2c6e9b;
+    --accent: #e07a5f;
+    --bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #1f2933;
+    --muted: #52606d;
+    --border: #d9e2ec;
+    --correct-bg: #e6f4ea;
+    --correct-border: #1e8e3e;
+    --correct-text: #137333;
+    --wrong-bg: #fce8e6;
+    --wrong-border: #d93025;
+    --wrong-text: #c5221f;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 24px 16px 64px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: var(--primary);
+    color: #ffffff;
+    padding: 28px 32px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 12px rgba(27, 73, 101, 0.12);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.9;
+  }
+
+  .status-bar {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  }
+
+  .attempts-badge {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary);
+    background: #e6f0f7;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .attempts-badge.warning {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .attempts-badge.locked {
+    background: var(--wrong-bg);
+    color: var(--wrong-text);
+  }
+
+  .score-display {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+  }
+
+  .card-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-light);
+    margin-bottom: 4px;
+  }
+
+  .card-header h2 {
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+
+  .card-header p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .word-bank {
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+    color: var(--primary);
+    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .word-bank span {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 5px;
+  }
+
+  .question-item {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    margin-bottom: 12px;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .question-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .question-item.is-correct {
+    background-color: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+
+  .question-item.is-wrong {
+    background-color: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    margin-right: 6px;
+  }
+
+  .speaker {
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  select, input[type="text"] {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 6px 10px;
+    border: 1.5px solid #bcccdc;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text);
+    margin: 0 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  select:focus, input[type="text"]:focus {
+    border-color: var(--primary-light);
+  }
+
+  select:disabled, input[type="text"]:disabled {
+    background-color: #f1f5f9;
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  input[type="text"] {
+    width: 170px;
+  }
+
+  .feedback-msg {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 6px;
+    padding-left: 22px;
+  }
+
+  .is-correct .feedback-msg {
+    color: var(--correct-text);
+  }
+
+  .is-wrong .feedback-msg {
+    color: var(--wrong-text);
+  }
+
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .btn-submit {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background-color: var(--primary-light);
+  }
+
+  .btn-submit:disabled {
+    background-color: #9fb3c8;
+    cursor: not-allowed;
+  }
+
+  .final-banner {
+    display: none;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .final-banner h3 {
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .final-banner p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Business Result Intermediate (2nd Edition)</h1>
+    <p>Unit 1: Working Life (Pages 11–15) — Self-Grading Practice Exercises</p>
+  </header>
+
+  <div class="status-bar">
+    <div id="attemptsBadge" class="attempts-badge">Attempts remaining: 3 of 3</div>
+    <div id="scoreDisplay" class="score-display">Score: — / 20</div>
+  </div>
+
+  <!-- EXERCISE 1: Practically speaking (Page 11) -->
+  <section class="card">
+    <div class="card-header">
+      <span class="section-tag">Exercise 1 • Practically speaking (Page 11)</span>
+      <h2>Responding and Showing Interest</h2>
+      <p>Choose the most natural short response to show interest or react to what the speaker says.</p>
+    </div>
+
+    <div id="ex1-container">
+      <div class="question-item" data-q="q1">
+        <span class="q-num">1.</span> <span class="speaker">A:</span> I've just been promoted to Senior Operations Manager!<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q1">
+          <option value="">-- select response --</option>
+          <option value="a">Really? Congratulations! That's great news.</option>
+          <option value="b">What a pity! Better luck next time.</option>
+          <option value="c">That sounds quite boring.</option>
+        </select>
+        <span class="feedback-msg" id="fb-q1"></span>
+      </div>
+
+      <div class="question-item" data-q="q2">
+        <span class="q-num">2.</span> <span class="speaker">A:</span> We're relocating our entire logistics hub to Rotterdam next month.<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q2">
+          <option value="">-- select response --</option>
+          <option value="a">I don't mind at all.</option>
+          <option value="b">Are you? Why are you moving there?</option>
+          <option value="c">Yes, I am too.</option>
+        </select>
+        <span class="feedback-msg" id="fb-q2"></span>
+      </div>
+
+      <div class="question-item" data-q="q3">
+        <span class="q-num">3.</span> <span class="speaker">A:</span> Unfortunately, our main supplier went out of business last week.<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q3">
+          <option value="">-- select response --</option>
+          <option value="a">How fantastic!</option>
+          <option value="b">Oh no! That must be a huge problem for you.</option>
+          <option value="c">Well done!</option>
+        </select>
+        <span class="feedback-msg" id="fb-q3"></span>
+      </div>
+
+      <div class="question-item" data-q="q4">
+        <span class="q-num">4.</span> <span class="speaker">A:</span> I spent three years working on a renewable energy project in Iceland.<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q4">
+          <option value="">-- select response --</option>
+          <option value="a">That sounds fascinating! What was it like?</option>
+          <option value="b">Never mind, don't worry about it.</option>
+          <option value="c">Do you? How often?</option>
+        </select>
+        <span class="feedback-msg" id="fb-q4"></span>
+      </div>
+
+      <div class="question-item" data-q="q5">
+        <span class="q-num">5.</span> <span class="speaker">A:</span> My flight was delayed by six hours, so I missed the opening keynote.<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q5">
+          <option value="">-- select response --</option>
+          <option value="a">Lucky you!</option>
+          <option value="b">That's interesting. Tell me more.</option>
+          <option value="c">What a nightmare! You must be exhausted.</option>
+        </select>
+        <span class="feedback-msg" id="fb-q5"></span>
+      </div>
+
+      <div class="question-item" data-q="q6">
+        <span class="q-num">6.</span> <span class="speaker">A:</span> David handles all of our South American accounts now.<br>
+        <span class="speaker" style="margin-left: 22px;">B:</span>
+        <select id="q6">
+          <option value="">-- select response --</option>
+          <option value="a">Does he? Does he travel there often?</option>
+          <option value="b">Is he? When did he start?</option>
+          <option value="c">Has he? That's a shame.</option>
+        </select>
+        <span class="feedback-msg" id="fb-q6"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE 2: Business communication (Pages 12–13) -->
+  <section class="card">
+    <div class="card-header">
+      <span class="section-tag">Exercise 2 • Business communication (Pages 12–13)</span>
+      <h2>Starting a Conversation &amp; Networking</h2>
+      <p>Complete the networking phrases using the words from the box.</p>
+    </div>
+
+    <div class="word-bank">
+      <span>catch</span>
+      <span>enjoying</span>
+      <span>hear</span>
+      <span>introduce</span>
+      <span>know</span>
+      <span>line</span>
+      <span>meet</span>
+      <span>mind</span>
+    </div>
+
+    <div id="ex2-container">
+      <div class="question-item" data-q="q7">
+        <span class="q-num">1.</span> Hello, I don't think we've met. Let me <input type="text" id="q7" placeholder="word" autocomplete="off"> myself—I'm Claire Bennett.
+        <span class="feedback-msg" id="fb-q7"></span>
+      </div>
+
+      <div class="question-item" data-q="q8">
+        <span class="q-num">2.</span> Do you <input type="text" id="q8" placeholder="word" autocomplete="off"> if I join you? All the other tables are full.
+        <span class="feedback-msg" id="fb-q8"></span>
+      </div>
+
+      <div class="question-item" data-q="q9">
+        <span class="q-num">3.</span> So, what <input type="text" id="q9" placeholder="word" autocomplete="off"> of business are you in?
+        <span class="feedback-msg" id="fb-q9"></span>
+      </div>
+
+      <div class="question-item" data-q="q10">
+        <span class="q-num">4.</span> How do you <input type="text" id="q10" placeholder="word" autocomplete="off"> Marcus? Have you worked together before?
+        <span class="feedback-msg" id="fb-q10"></span>
+      </div>
+
+      <div class="question-item" data-q="q11">
+        <span class="q-num">5.</span> Are you <input type="text" id="q11" placeholder="word" autocomplete="off"> the conference so far?
+        <span class="feedback-msg" id="fb-q11"></span>
+      </div>
+
+      <div class="question-item" data-q="q12">
+        <span class="q-num">6.</span> Sorry, I didn't quite <input type="text" id="q12" placeholder="word" autocomplete="off"> your name. Could you repeat it?
+        <span class="feedback-msg" id="fb-q12"></span>
+      </div>
+
+      <div class="question-item" data-q="q13">
+        <span class="q-num">7.</span> It's been great talking to you, but I need to <input type="text" id="q13" placeholder="word" autocomplete="off"> up with a colleague before the next session.
+        <span class="feedback-msg" id="fb-q13"></span>
+      </div>
+
+      <div class="question-item" data-q="q14">
+        <span class="q-num">8.</span> Nice to <input type="text" id="q14" placeholder="word" autocomplete="off"> you, Kenji. Here's my business card—let's stay in touch.
+        <span class="feedback-msg" id="fb-q14"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXERCISE 3: Talking point & Unit Review (Pages 14–15) -->
+  <section class="card">
+    <div class="card-header">
+      <span class="section-tag">Exercise 3 • Talking point &amp; Review (Pages 14–15)</span>
+      <h2>Work-Life Balance &amp; Company Culture Vocabulary</h2>
+      <p>Choose the correct word or phrase to complete each statement about modern working life.</p>
+    </div>
+
+    <div id="ex3-container">
+      <div class="question-item" data-q="q15">
+        <span class="q-num">1.</span> Offering
+        <select id="q15">
+          <option value="">-- select --</option>
+          <option value="flexible hours">flexible hours</option>
+          <option value="long commutes">long commutes</option>
+          <option value="strict deadlines">strict deadlines</option>
+        </select>
+        allows employees to start and finish work at times that suit their personal schedule.
+        <span class="feedback-msg" id="fb-q15"></span>
+      </div>
+
+      <div class="question-item" data-q="q16">
+        <span class="q-num">2.</span> Many staff prefer
+        <select id="q16">
+          <option value="">-- select --</option>
+          <option value="overtime pay">overtime pay</option>
+          <option value="remote working">remote working</option>
+          <option value="shift work">shift work</option>
+        </select>
+        because it saves time and money on daily travel to the office.
+        <span class="feedback-msg" id="fb-q16"></span>
+      </div>
+
+      <div class="question-item" data-q="q17">
+        <span class="q-num">3.</span> A healthy
+        <select id="q17">
+          <option value="">-- select --</option>
+          <option value="job title">job title</option>
+          <option value="workload">workload</option>
+          <option value="work-life balance">work-life balance</option>
+        </select>
+        helps prevent employee burnout and improves long-term productivity.
+        <span class="feedback-msg" id="fb-q17"></span>
+      </div>
+
+      <div class="question-item" data-q="q18">
+        <span class="q-num">4.</span> During peak season, our accounting team has to deal with a very heavy
+        <select id="q18">
+          <option value="">-- select --</option>
+          <option value="workload">workload</option>
+          <option value="subsidiary">subsidiary</option>
+          <option value="colleague">colleague</option>
+        </select>
+        .
+        <span class="feedback-msg" id="fb-q18"></span>
+      </div>
+
+      <div class="question-item" data-q="q19">
+        <span class="q-num">5.</span> Strong
+        <select id="q19">
+          <option value="">-- select --</option>
+          <option value="job satisfaction">job satisfaction</option>
+          <option value="head office">head office</option>
+          <option value="annual turnover">annual turnover</option>
+        </select>
+        often comes from feeling valued by managers and having opportunities to learn new skills.
+        <span class="feedback-msg" id="fb-q19"></span>
+      </div>
+
+      <div class="question-item" data-q="q20">
+        <span class="q-num">6.</span> Our company has an open-door policy, which encourages open
+        <select id="q20">
+          <option value="">-- select --</option>
+          <option value="commuting">commuting</option>
+          <option value="communication">communication</option>
+          <option value="competition">competition</option>
+        </select>
+        between junior staff and senior directors.
+        <span class="feedback-msg" id="fb-q20"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button type="button" id="submitBtn" class="btn-submit" onclick="gradeQuiz()">Submit &amp; Check Answers</button>
+  </div>
+
+  <div id="finalBanner" class="final-banner">
+    <h3 id="finalTitle">Quiz Completed</h3>
+    <p id="finalSummary"></p>
+  </div>
+</div>
+
+<script>
+  const MAX_ATTEMPTS = 3;
+  const STORAGE_KEY = "br_int_2e_u1_p11_15_state_v1";
+
+  const answerKey = {
+    q1: { answers: ["a"], display: "Really? Congratulations! That's great news." },
+    q2: { answers: ["b"], display: "Are you? Why are you moving there? (echo question with 'are' to match 'We're')" },
+    q3: { answers: ["b"], display: "Oh no! That must be a huge problem for you." },
+    q4: { answers: ["a"], display: "That sounds fascinating! What was it like?" },
+    q5: { answers: ["c"], display: "What a nightmare! You must be exhausted." },
+    q6: { answers: ["a"], display: "Does he? Does he travel there often? (echo question with 'does' for Present Simple)" },
+    q7: { answers: ["introduce"], display: "introduce ('Let me introduce myself')" },
+    q8: { answers: ["mind"], display: "mind ('Do you mind if I join you?')" },
+    q9: { answers: ["line"], display: "line ('what line of business are you in?')" },
+    q10: { answers: ["know"], display: "know ('How do you know [name]?')" },
+    q11: { answers: ["enjoying"], display: "enjoying ('Are you enjoying the conference so far?')" },
+    q12: { answers: ["catch", "hear"], display: "catch / hear ('Sorry, I didn't quite catch your name')" },
+    q13: { answers: ["catch"], display: "catch ('catch up with a colleague')" },
+    q14: { answers: ["meet"], display: "meet ('Nice to meet you')" },
+    q15: { answers: ["flexible hours"], display: "flexible hours" },
+    q16: { answers: ["remote working"], display: "remote working" },
+    q17: { answers: ["work-life balance"], display: "work-life balance" },
+    q18: { answers: ["workload"], display: "workload" },
+    q19: { answers: ["job satisfaction"], display: "job satisfaction" },
+    q20: { answers: ["communication"], display: "communication" }
+  };
+
+  let state = {
+    attemptsUsed: 0,
+    completed: false,
+    lastScore: null,
+    savedInputs: {}
+  };
+
+  function normalizeText(str) {
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/\s+/g, " ");
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.attemptsUsed === "number") {
+          state = parsed;
+        }
+      }
+    } catch (e) {
+      // Fallback if localStorage is restricted
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function restoreInputs() {
+    if (!state.savedInputs) return;
+    for (const [qId, val] of Object.entries(state.savedInputs)) {
+      const el = document.getElementById(qId);
+      if (el) el.value = val;
+    }
+  }
+
+  function updateStatusUI() {
+    const remaining = Math.max(0, MAX_ATTEMPTS - state.attemptsUsed);
+    const badge = document.getElementById("attemptsBadge");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const submitBtn = document.getElementById("submitBtn");
+
+    badge.textContent = `Attempts remaining: ${remaining} of ${MAX_ATTEMPTS}`;
+    badge.classList.remove("warning", "locked");
+
+    if (remaining === 1 && !state.completed) {
+      badge.classList.add("warning");
+    } else if (remaining === 0 || state.completed) {
+      badge.classList.add("locked");
+    }
+
+    if (state.lastScore !== null) {
+      const pct = Math.round((state.lastScore / 20) * 100);
+      scoreDisplay.textContent = `Score: ${state.lastScore} / 20 (${pct}%)`;
+    }
+
+    if (state.attemptsUsed >= MAX_ATTEMPTS || state.completed) {
+      lockAllInputs();
+      submitBtn.disabled = true;
+      submitBtn.textContent = state.completed && state.lastScore === 20
+        ? "Perfect Score Achieved"
+        : "No Attempts Remaining";
+    }
+  }
+
+  function lockAllInputs() {
+    for (const qId of Object.keys(answerKey)) {
+      const el = document.getElementById(qId);
+      if (el) el.disabled = true;
+    }
+  }
+
+  function evaluateAnswers(revealCorrect) {
+    let score = 0;
+    const total = Object.keys(answerKey).length;
+
+    for (const [qId, rule] of Object.entries(answerKey)) {
+      const el = document.getElementById(qId);
+      const itemBox = document.querySelector(`.question-item[data-q="${qId}"]`);
+      const fb = document.getElementById(`fb-${qId}`);
+      const userVal = normalizeText(el.value);
+
+      state.savedInputs[qId] = el.value;
+
+      itemBox.classList.remove("is-correct", "is-wrong");
+
+      if (rule.answers.includes(userVal)) {
+        score++;
+        itemBox.classList.add("is-correct");
+        fb.textContent = "✓ Correct";
+      } else {
+        itemBox.classList.add("is-wrong");
+        if (revealCorrect) {
+          fb.textContent = `✗ Incorrect — Correct answer: ${rule.display}`;
+        } else {
+          fb.textContent = "✗ Incorrect — Review your answer and try again.";
+        }
+      }
+    }
+
+    return { score, total };
+  }
+
+  function gradeQuiz() {
+    if (state.attemptsUsed >= MAX_ATTEMPTS || state.completed) {
+      return;
+    }
+
+    state.attemptsUsed += 1;
+    const isFinalAttempt = state.attemptsUsed >= MAX_ATTEMPTS;
+
+    const { score, total } = evaluateAnswers(isFinalAttempt);
+    state.lastScore = score;
+
+    if (score === total || isFinalAttempt) {
+      state.completed = true;
+      if (score === total) {
+        evaluateAnswers(true);
+      }
+      const banner = document.getElementById("finalBanner");
+      const title = document.getElementById("finalTitle");
+      const summary = document.getElementById("finalSummary");
+      const pct = Math.round((score / total) * 100);
+
+      banner.style.display = "block";
+      title.textContent = score === total
+        ? "Congratulations! 100% Score!"
+        : "All 3 Attempts Completed";
+      summary.textContent = `Final Result: ${score} out of ${total} (${pct}%). All inputs are now locked.`;
+    }
+
+    saveState();
+    updateStatusUI();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    loadState();
+    restoreInputs();
+    if (state.attemptsUsed > 0) {
+      const reveal = state.attemptsUsed >= MAX_ATTEMPTS || state.completed;
+      evaluateAnswers(reveal);
+      if (reveal) {
+        const banner = document.getElementById("finalBanner");
+        const title = document.getElementById("finalTitle");
+        const summary = document.getElementById("finalSummary");
+        const pct = Math.round((state.lastScore / 20) * 100);
+        banner.style.display = "block";
+        title.textContent = state.lastScore === 20
+          ? "Congratulations! 100% Score!"
+          : "All 3 Attempts Completed";
+        summary.textContent = `Final Result: ${state.lastScore} out of 20 (${pct}%). All inputs are now locked.`;
+      }
+    }
+    updateStatusUI();
+  });
+</script>
+
+</body>
+</html>
